@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}DELETE {{ product.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ product.name }}</h1>
+
+<form method="POST" action="{{ url_for('delete_product_form', pid=product.id) }}">
+    <input type="submit" value="DELETE">
+    <a href="{{ url_for('products') }}"> CANCEL </a>
+</form>
+{% endblock %}

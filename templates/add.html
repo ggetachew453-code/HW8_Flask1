@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}ADD ME{% endblock %}
+
+{% block content %}
+<h1>here is an adding page dude</h1>
+
+<form method="POST" action="{{ url_for('add_product_form') }}">
+    <input name="name" type="text" placeholder="name">
+    <input name="price" type="number" placeholder="price">
+    <input name="details" type="text" placeholder="details">
+    <input type="submit">
+</form>
+{% endblock %}

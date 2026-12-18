@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p> {{ product.price }} rubles </p>
+
+{% if product.author %}
+    <p>Added by: {{ product.author }}</p>
+{% endif %}
+
+{% if product.details %}
+    <p> {{ product.details }}</p>
+{% else %}
+    <p>NO DATA</p>
+{% endif %}
+
+<a href="{{ url_for('edit_product_page', pid=product.id) }}">edit</a>
+<a href="{{ url_for('delete_product_page', pid=product.id) }}">delete</a>
+{% endblock %}

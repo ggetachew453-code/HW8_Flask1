@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}MAIN{% endblock %}
+
+{% block content %}
+<p>
+    <a href="{{ url_for('add_product_page') }}">add a new product</a>
+</p>
+
+<p>
+    <a href="/products">list of products</a>
+</p>
+{% endblock %}

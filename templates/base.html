@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}App{% endblock %}</title>
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('main') }}">Home</a> |
+    <a href="{{ url_for('products') }}">Products</a> |
+
+    {% if session.get('username') %}
+        <span>Hello, {{ session['username'] }}</span> |
+        <a href="{{ url_for('logout') }}">Log out</a>
+    {% else %}
+        <a href="{{ url_for('login_page') }}">Log in</a> |
+        <a href="{{ url_for('signup_page') }}">Sign Up</a>
+    {% endif %}
+</nav>
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>
